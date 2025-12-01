@@ -1,0 +1,43 @@
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (953044) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (953045) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (953046) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (953083) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (953084) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (953088) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (953089) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (953093) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (953101) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (954837) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (954874) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (954877) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (954884) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (954905) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (954906) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (954909) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (954914) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (954921) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (954922) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (957439) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (957440) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (957441) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (957443) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (958187) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (958191) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (958197) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (958198) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (958204) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (958205) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (975215) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (984396) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (984397) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (984436) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (984438) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (984439) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (984446) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (984473) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (984486) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (984491) - Operation not permitted
+/var/spool/slurm/slurmd/job08258/slurm_script: line 48: kill: (984639) - Operation not permitted
+Some kwargs in processor config are unused and will not have any effect: num_additional_image_tokens. 
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:02<00:12,  2.52s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:03<00:06,  1.53s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:04<00:03,  1.22s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:05<00:02,  1.10s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:05<00:00,  1.00it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:06<00:00,  1.26it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:06<00:00,  1.06s/it]
+Starting from v4.46, the `logits` model output will have the same type as the model (except at train time, where it will always be FP32)

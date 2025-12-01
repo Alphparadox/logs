@@ -1,0 +1,15 @@
+/var/spool/slurm/slurmd/job07891/slurm_script: line 40: kill: (3527000) - Operation not permitted
+Some kwargs in processor config are unused and will not have any effect: num_additional_image_tokens. 
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:02<00:10,  2.03s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:02<00:05,  1.39s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:03<00:03,  1.22s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:05<00:02,  1.15s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:05<00:02,  1.26s/it]
+Traceback (most recent call last):
+  File "/home/naveenkumar/baseline/sample.py", line 41, in <module>
+    model = LlavaForConditionalGeneration.from_pretrained(
+  File "/home/naveenkumar/miniconda3/envs/kiva_env/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4014, in from_pretrained
+    ) = cls._load_pretrained_model(
+  File "/home/naveenkumar/miniconda3/envs/kiva_env/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4502, in _load_pretrained_model
+    new_error_msgs, offload_index, state_dict_index = _load_state_dict_into_meta_model(
+  File "/home/naveenkumar/miniconda3/envs/kiva_env/lib/python3.10/site-packages/transformers/modeling_utils.py", line 973, in _load_state_dict_into_meta_model
+    set_module_tensor_to_device(model, param_name, param_device, **set_module_kwargs)
+  File "/home/naveenkumar/miniconda3/envs/kiva_env/lib/python3.10/site-packages/accelerate/utils/modeling.py", line 343, in set_module_tensor_to_device
+    new_value = value.to(device, non_blocking=non_blocking)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 136.00 MiB. GPU 0 has a total capacity of 93.10 GiB of which 7.81 MiB is free. Process 3527000 has 1.14 GiB memory in use. Process 3934080 has 1.07 GiB memory in use. Process 3933943 has 29.96 GiB memory in use. Process 3934137 has 29.96 GiB memory in use. Including non-PyTorch memory, this process has 18.98 GiB memory in use. Process 3933942 has 11.93 GiB memory in use. Of the allocated memory 18.48 GiB is allocated by PyTorch, and 2.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

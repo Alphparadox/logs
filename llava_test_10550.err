@@ -1,0 +1,4 @@
+/var/spool/slurm/slurmd/job10550/slurm_script: line 48: kill: (506061) - Operation not permitted
+Some kwargs in processor config are unused and will not have any effect: num_additional_image_tokens. 
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:08<00:44,  8.82s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:17<00:34,  8.55s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:25<00:25,  8.56s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:34<00:17,  8.67s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:43<00:08,  8.74s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:47<00:00,  7.05s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:47<00:00,  7.87s/it]
+Starting from v4.46, the `logits` model output will have the same type as the model (except at train time, where it will always be FP32)

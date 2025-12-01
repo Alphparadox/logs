@@ -1,0 +1,81 @@
+==============================
+Starting job 7901 on node1
+Thursday 30 October 2025 10:14:46 AM IST
+==============================
+Activating conda environment...
+Using Hugging Face cache at: /home/naveenkumar/.cache/huggingface
+Environment loaded.
+Checking for old GPU jobs...
+Thu Oct 30 10:14:47 2025       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.172.08             Driver Version: 570.172.08     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 NVL                Off |   00000000:01:00.0 Off |                    0 |
+| N/A   90C    P0            192W /  400W |   45160MiB /  95830MiB |    100%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            3780      G   /usr/lib/xorg/Xorg                        4MiB |
+|    0   N/A  N/A         1704809      C   ...conda3/envs/gcnenv/bin/python        832MiB |
+|    0   N/A  N/A         1732546      C   python                                30674MiB |
+|    0   N/A  N/A         3649426      C   python                                13620MiB |
++-----------------------------------------------------------------------------------------+
+Killing old Python processes: 1704809
+1732546
+3649426
+Running LLaVA benchmark...
+Downloading images...
+Image Categories:
+2DRotation: 1500 files
+Colour: 1500 files
+Counting: 2000 files
+Reflect: 1000 files
+Resize: 1000 files
+----------------------------------------
+Total number of image files: 7000
+Total number of answer keys: 2100
+Data ready. Total samples: 2100
+Training transformation: ./multi_image/2DRotation+90_0_train.jpg
+Test transformation (A): ./multi_image/2DRotation+90_0_0_test_0.jpg
+Test transformation (B): ./multi_image/2DRotation+90_0_0_test_1.jpg
+Test transformation (C): ./multi_image/2DRotation+90_0_0_test_2.jpg
+----------------------------------------
+img ID:  2DRotation+90_0_0
+image_transform:  2DRotation+90
+Correct Answer:  (B)
+No Change Answer:  (A)
+Incorrect Answer:  (C)
+--- System Prompt -------------------------------------
+You are an excellent visual puzzle solver! You will be given a visual puzzle that requires using
+visual analogical reasoning. You will think step-by-step and carefully examine the visual evidence
+before providing an answer.
+--- Verbal Classification -----------------------------
+Observe the left-to-right transformation of an object. The object picture on the left transforms to
+the object picture on the right. Denote this transformation as training transformation. The
+transformation involves a change of either the size, orientation, number, or color of an object.
+Which one of the following rules {} best describes the left-to-right transformation where the
+picture on the left transforms to the picture on the right? In your answer start with the correct
+rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+--- Verbal Specification ------------------------------
+Which one of the following rules {} best describes the left-to-right transformation where the
+picture on the left transforms to the picture on the right? In your answer start with the correct
+rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+--- Visual Extrapolation ------------------------------
+Now you are given three new pictures. Each new picture contains a left-to-right transformation of a
+new object (marked by either (A), (B) or (C)). Which one of these three left-to-right
+transformations follows the original object transformation? In your answer start with the correct
+transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then
+provide a step-by-step reasoning for your choice.
+Loading local LLaVA model (13B)...
+==============================
+Job finished at Thursday 30 October 2025 10:19:09 AM IST
+==============================

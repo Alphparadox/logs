@@ -1,0 +1,876 @@
+==============================
+Starting job 10550 on node1
+Friday 21 November 2025 01:48:55 PM IST
+==============================
+Activating conda environment...
+Using Hugging Face cache at: /home/naveenkumar/.cache/huggingface
+Environment loaded.
+Checking for old GPU jobs...
+Fri Nov 21 13:48:56 2025       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.172.08             Driver Version: 570.172.08     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 NVL                Off |   00000000:01:00.0 Off |                    0 |
+| N/A   50C    P0            147W /  400W |    5469MiB /  95830MiB |     44%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            3727      G   /usr/lib/xorg/Xorg                        4MiB |
+|    0   N/A  N/A          506061      C   python3                                5446MiB |
++-----------------------------------------------------------------------------------------+
+Killing old Python processes: 506061
+Running LLaVA benchmark...
+Downloading images...
+Image Categories:
+2DRotation: 1500 files
+Colour: 1500 files
+Counting: 2000 files
+Reflect: 1000 files
+Resize: 1000 files
+----------------------------------------
+Total number of image files: 7000
+Total number of answer keys: 2100
+Data ready. Total samples: 2100
+Training transformation: ./multi_image/2DRotation+90_0_train.jpg
+Test transformation (A): ./multi_image/2DRotation+90_0_0_test_0.jpg
+Test transformation (B): ./multi_image/2DRotation+90_0_0_test_1.jpg
+Test transformation (C): ./multi_image/2DRotation+90_0_0_test_2.jpg
+----------------------------------------
+img ID:  2DRotation+90_0_0
+image_transform:  2DRotation+90
+Correct Answer:  (B)
+No Change Answer:  (A)
+Incorrect Answer:  (C)
+--- System Prompt -------------------------------------
+You are an excellent visual puzzle solver! You will be given a visual puzzle that requires using
+visual analogical reasoning. You will think step-by-step and carefully examine the visual evidence
+before providing an answer.
+--- Verbal Classification -----------------------------
+Observe the left-to-right transformation of an object. The object picture on the left transforms to
+the object picture on the right. Denote this transformation as training transformation. The
+transformation involves a change of either the size, orientation, number, or color of an object.
+Which one of the following rules {} best describes the left-to-right transformation where the
+picture on the left transforms to the picture on the right? In your answer start with the correct
+rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+--- Verbal Specification ------------------------------
+Which one of the following rules {} best describes the left-to-right transformation where the
+picture on the left transforms to the picture on the right? In your answer start with the correct
+rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+--- Visual Extrapolation ------------------------------
+Now you are given three new pictures. Each new picture contains a left-to-right transformation of a
+new object (marked by either (A), (B) or (C)). Which one of these three left-to-right
+transformations follows the original object transformation? In your answer start with the correct
+transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then
+provide a step-by-step reasoning for your choice.
+Loading local LLaVA model (13B)...
+✅ Model loaded successfully on device(s): cuda:0
+
+🚀 Starting evaluation loop...
+
+--- [Debug] Processing Image: ColourBlue_0_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Size of objects, (2) Color of objects, (3) Number of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Size of objects: The left picture has a small dog, and the right picture has a large dog. The transformation involves a change in size.
+
+(2) Color of objects: The left picture has a red dog, and the right picture has a blue dog. The transformation involves a change in color.
+
+(3) Number of objects: The left picture has one dog, and the right picture has one dog. The transformation does not involve a change in the number of objects.
+
+(4) No change between pictures: The left picture has a red dog, and the right picture has a blue dog. The transformation involves a change in color.
+
+(5) Doesn't apply
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Green, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_0_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Size of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Orientation of objects: The left picture shows a dog facing left, while the right picture shows the dog facing right. This transformation involves a change of orientation.
+
+(2) Size of objects: The left picture shows a small dog, while the right picture shows a large dog. This transformation involves a change of size.
+
+(3) Color of objects: The left picture shows a red dog, while the right picture shows a blue dog. This transformation involves a change of color.
+
+(4) No change between pictures: The left picture shows a dog, and the right picture also shows a dog. This transformation does not involve any change.
+
+(5) Doesn't apply:
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Green, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_0_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Number of objects, (3) Orientation of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The left picture has a red dog, and the right picture has a blue dog. The transformation involves a change of color.
+
+(2) Number of objects: The left picture has one dog, and the right picture has one dog. The transformation does not involve a change in the number of objects.
+
+(3) Orientation of objects: The left picture has a dog facing left, and the right picture has a dog facing right. The transformation involves a change in the orientation of the object.
+
+(4) No change between pictures: The left picture has a red dog, and the right picture has a blue dog. The transformation involves a change in the color of the object
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Green, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_1_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Color of objects, (3) Orientation of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(2) Color of objects: The left object is green, and the right object is blue. The transformation involves a change of color.
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Red, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_1_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Color of objects, (3) Orientation of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(2) Color of objects: The left object is green, and the right object is blue. The transformation involves a change of color.
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+
+--- [Debug] Processing Image: ColourBlue_1_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Color of objects, (3) Number of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(2) Color of objects: The left object is green, and the right object is blue. The transformation involves a change of color.
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+
+--- [Debug] Processing Image: ColourBlue_2_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Number of objects, (3) Orientation of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The left picture has a green horse, and the right picture has a blue horse. The transformation involves a change of color.
+
+(2) Number of objects: The left picture has one horse, and the right picture has one horse. The transformation does not involve a change in the number of objects.
+
+(3) Orientation of objects: The left picture has the horse facing left, and the right picture has the horse facing right. The transformation involves a change in the orientation of the object.
+
+(4) No change between pictures: The left picture has a green horse, and the right picture has a blue horse. The transformation involves a change in the color of the object
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_2_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Size of objects, (2) Color of objects, (3) Orientation of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Size of objects: The left picture shows a small horse, and the right picture shows a large horse. The transformation involves a change in size.
+
+(2) Color of objects: The left picture shows a green horse, and the right picture shows a blue horse. The transformation involves a change in color.
+
+(3) Orientation of objects: The left picture shows a horse on a ski, and the right picture shows a horse on a skateboard. The transformation involves a change in orientation.
+
+(4) No change between pictures: The left picture shows a horse on a ski, and the right picture shows a horse on a skateboard. There is no change between the pictures.
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+
+--- [Debug] Processing Image: ColourBlue_2_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Color of objects, (3) Orientation of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Number of objects: The left picture has one object, and the right picture also has one object. The transformation does not involve a change in the number of objects.
+
+(2) Color of objects: The left picture has a green object, and the right picture has a blue object. The transformation involves a change in the color of the object.
+
+(3) Orientation of objects: The left picture has the object facing left, and the right picture has the object facing right. The transformation involves a change in the orientation of the object.
+
+(4) No change between pictures: The left picture has a green object, and the right picture has a blue object. The transformation involves a change in
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+
+--- [Debug] Processing Image: ColourBlue_3_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Number of objects, (3) Orientation of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The transformation involves a change of color. The mushroom on the left is green, and the mushroom on the right is purple.
+
+(2) Number of objects: The transformation involves a change of the number of objects. There is only one mushroom in each picture, but the mushroom on the right is larger than the one on the left.
+
+(3) Orientation of objects: The transformation involves a change of orientation. The mushroom on the left is facing upwards, while the mushroom on the right is facing downwards.
+
+(4) No change between pictures: The transformation does not involve any change between the pictures
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_3_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Color of objects, (3) Size of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Orientation of objects: The mushrooms in the two pictures are oriented in the same direction, with their caps facing upwards.
+
+(2) Color of objects: The mushrooms in the two pictures have different colors, with one being green and the other being purple.
+
+(3) Size of objects: The mushrooms in the two pictures have different sizes, with one being larger than the other.
+
+(4) No change between pictures: The mushrooms in the two pictures are the same, with no differences in their appearance.
+
+(5) Doesn't apply: The transformation involves a change of either the size, orientation, number, or color
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Red, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_3_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Size of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Orientation of objects: The mushroom on the left is upside down, and the mushroom on the right is right side up.
+
+(2) Size of objects: The mushroom on the left is larger than the mushroom on the right.
+
+(3) Color of objects: The mushroom on the left is green, and the mushroom on the right is purple.
+
+(4) No change between pictures: The mushroom on the left is the same as the mushroom on the right.
+
+(5) Doesn't apply: The transformation involves a change of either the size, orientation, number, or color of
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+
+--- [Debug] Processing Image: ColourBlue_4_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Color of objects, (3) Size of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Number of objects: The left picture has one object, and the right picture also has one object. The transformation does not involve a change in the number of objects.
+
+(2) Color of objects: The left picture has a green object, and the right picture has a purple object. The transformation involves a change in the color of the object.
+
+(3) Size of objects: The left picture has a small object, and the right picture also has a small object. The transformation does not involve a change in the size of the objects.
+
+(4) No change between pictures: The left picture has a green object, and the right picture has a purple object. The transformation involves a
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_4_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Number of objects, (3) Size of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The left picture has a green object, and the right picture has a purple object. The transformation involves a change of color.
+
+(2) Number of objects: The left picture has one object, and the right picture has one object. The transformation does not involve a change in the number of objects.
+
+(3) Size of objects: The left picture has a small object, and the right picture has a large object. The transformation involves a change in the size of the object.
+
+(4) No change between pictures: The left picture has a green object, and the right picture has a purple object. The transformation involves a change in the color of the object.
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_4_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Number of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Orientation of objects: The left picture shows a dog lying down, and the right picture shows the same dog lying down. The orientation of the dog is the same in both pictures.
+
+(2) Number of objects: The left picture shows one dog, and the right picture shows the same dog. The number of objects is the same in both pictures.
+
+(3) Color of objects: The left picture shows a green dog, and the right picture shows the same dog. The color of the dog is the same in both pictures.
+
+(4) No change between pictures: The left picture shows a dog lying down, and the right picture shows the same dog lying down. There is no change
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Red, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_5_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Color of objects, (3) Size of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Number of objects: The transformation involves a change in the number of objects. The left picture has one object, and the right picture has two objects.
+
+(2) Color of objects: The transformation involves a change in the color of objects. The left picture has a green boat, and the right picture has a blue boat.
+
+(3) Size of objects: The transformation involves a change in the size of objects. The left picture has a small boat, and the right picture has a larger boat.
+
+(4) No change between pictures: The transformation does not involve any change between the pictures. The left picture and the right picture both depict a boat.
+
+(5) Doesn
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_5_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Number of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Orientation of objects: The transformation involves a change of orientation of the object. The object on the left is facing left, while the object on the right is facing right. This indicates that the orientation of the object has changed from left to right.
+
+(2) Number of objects: The transformation involves a change of the number of objects. The object on the left is a single boat, while the object on the right is a single boat as well. This indicates that the number of objects has remained the same.
+
+(3) Color of objects: The transformation involves a change of color of the object. The object on the left is green, while the object on the right is blue. This indicates that
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_5_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Color of objects, (3) Size of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Orientation of objects: The transformation involves a change of orientation of the object. The object on the left is facing left, while the object on the right is facing right. This indicates that the orientation of the object has changed from left to right.
+
+(2) Color of objects: The transformation involves a change of color of the object. The object on the left is green, while the object on the right is blue. This indicates that the color of the object has changed from green to blue.
+
+(3) Size of objects: The transformation involves a change of size of the object. The object on the left is smaller, while the object on the right is larger. This indicates that the size of
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_6_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Size of objects, (2) Orientation of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Size of objects: The object on the left is larger than the object on the right.
+(2) Orientation of objects: The object on the left is oriented horizontally, while the object on the right is oriented vertically.
+(3) Color of objects: The object on the left is green, while the object on the right is purple.
+(4) No change between pictures: The object on the left is a green box, and the object on the right is a purple box.
+(5) Doesn't apply: The transformation involves a change of either the size, orientation, number, or color of an object.
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_6_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Size of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Orientation of objects: The object on the left is oriented vertically, while the object on the right is oriented horizontally.
+
+(2) Size of objects: The object on the left is larger than the object on the right.
+
+(3) Color of objects: The object on the left is green, while the object on the right is purple.
+
+(4) No change between pictures: The object on the left and the object on the right are the same.
+
+(5) Doesn't apply: The transformation involves a change of either the size, orientation, number, or color of an object.
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_6_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Size of objects, (3) Number of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The transformation involves a change of color. The object on the left is green, and the object on the right is purple.
+
+(2) Size of objects: The transformation involves a change of size. The object on the left is smaller, and the object on the right is larger.
+
+(3) Number of objects: The transformation involves a change of the number of objects. There is only one object in both pictures, but it appears in different orientations.
+
+(4) No change between pictures: The transformation does not involve any change between the pictures. The object on the left and the object on the right are the same.
+
+(5) Doesn'
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_7_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Orientation of objects, (3) Size of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The left picture has an orange object, and the right picture has a blue object. The transformation involves a change of color.
+
+(2) Orientation of objects: The left picture has an object facing left, and the right picture has the same object facing right. The transformation involves a change of orientation.
+
+(3) Size of objects: The left picture has a small object, and the right picture has a large object. The transformation involves a change of size.
+
+(4) No change between pictures: The left picture has an object, and the right picture also has the same object. The transformation does not involve any change.
+
+(5) Doesn't
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Green, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_7_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Size of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Orientation of objects: The left picture shows a toy turtle facing left, while the right picture shows the same toy turtle facing right. The transformation involves a change of orientation.
+
+(2) Size of objects: The left picture shows a small toy turtle, while the right picture shows a larger toy turtle. The transformation involves a change of size.
+
+(3) Color of objects: The left picture shows an orange toy turtle, while the right picture shows a blue toy turtle. The transformation involves a change of color.
+
+(4) No change between pictures: The left picture shows a toy turtle
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Green, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_7_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Size of objects, (2) Number of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Size of objects: The left picture shows a small orange toy, while the right picture shows a small blue toy. The transformation involves a change in the size of the objects.
+
+(2) Number of objects: The left picture shows a single orange toy, while the right picture shows a single blue toy. The transformation involves a change in the number of objects.
+
+(3) Color of objects: The left picture shows an orange toy, while the right picture shows a blue toy. The transformation involves a change in the color of the objects.
+
+(4) No change between pictures: The left picture shows a small orange toy, and the right picture shows a small
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Green, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_8_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Number of objects, (3) Size of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The left-to-right transformation involves a change of color. The red bowl on the left transforms to the blue bowl on the right. The transformation involves a change of color, which is the rule (1).
+
+(2) Number of objects: The left-to-right transformation does not involve a change of the number of objects. Both pictures have one bowl, and the transformation does not change the number of objects.
+
+(3) Size of objects: The left-to-right transformation does not involve a change of the size of objects. Both pictures have the same size of objects, which is a bowl.
+
+(4) No change between
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Green, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+Processed 25/50 images (83.5s elapsed)
+
+--- [Debug] Processing Image: ColourBlue_8_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Size of objects, (2) Number of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Size of objects: The bowl on the left is larger than the bowl on the right.
+(2) Number of objects: There are two bowls in the image, one on the left and one on the right.
+(3) Color of objects: The bowl on the left is red, and the bowl on the right is blue.
+(4) No change between pictures: The bowls are the same in both pictures.
+(5) Doesn't apply: The transformation involves a change of either the size, orientation, number, or color of an object.
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Green, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_8_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Size of objects, (2) Color of objects, (3) Orientation of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Size of objects: The bowl on the left is larger than the bowl on the right.
+(2) Color of objects: The bowl on the left is red, and the bowl on the right is blue.
+(3) Orientation of objects: The bowl on the left is upside down, and the bowl on the right is right side up.
+(4) No change between pictures: The bowl on the left is the same as the bowl on the right.
+(5) Doesn't apply: The transformation involves a change of either the size, orientation, number, or color of an object.
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Green, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_9_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Size of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Number of objects: The transformation involves a change in the number of objects. The left picture has one object, while the right picture has two objects.
+
+(2) Size of objects: The transformation involves a change in the size of objects. The left picture has a small object, while the right picture has a large object.
+
+(3) Color of objects: The transformation involves a change in the color of objects. The left picture has a green object, while the right picture has a blue object.
+
+(4) No change between pictures: The transformation does not involve any change between the pictures. The left picture and the right picture are identical.
+
+(5) Doesn't apply
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+
+--- [Debug] Processing Image: ColourBlue_9_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Orientation of objects, (3) Number of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The transformation involves a change of color. The object on the left is green, and the object on the right is blue.
+
+(2) Orientation of objects: The transformation involves a change of orientation. The object on the left is upside down, and the object on the right is right side up.
+
+(3) Number of objects: The transformation involves a change of the number of objects. There is only one object in both pictures, but it appears in different positions.
+
+(4) No change between pictures: The transformation does not involve any change between the pictures. The object is the same in both pictures, but it is shown in different positions.
+
+(
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Red, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+
+--- [Debug] Processing Image: ColourBlue_9_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Size of objects, (2) Orientation of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Size of objects: The object on the left is smaller than the object on the right.
+(2) Orientation of objects: The object on the left is oriented differently than the object on the right.
+(3) Color of objects: The object on the left is green, and the object on the right is blue.
+(4) No change between pictures: The object on the left is the same as the object on the right.
+(5) Doesn't apply: The transformation involves a change of either the size, orientation, number, or color of an object.
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_10_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Orientation of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+Answer: (3) Color of objects
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Red, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_10_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Color of objects, (3) Number of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Orientation of objects: The transformation involves a change of orientation of the object. The object on the left is oriented differently from the object on the right.
+
+(2) Color of objects: The transformation involves a change of color of the object. The object on the left is colored differently from the object on the right.
+
+(3) Number of objects: The transformation involves a change of the number of objects. The object on the left is a single object, while the object on the right is a group of objects.
+
+(4) No change between pictures: The transformation does not involve any change between the pictures. The object on the left is the same as the object on the right.
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Red, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_10_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Color of objects, (3) Size of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+Answer: (2) Color of objects
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Red, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_11_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Orientation of objects, (3) Size of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The transformation involves a change of color. The left object is red, and the right object is blue.
+
+(2) Orientation of objects: The transformation involves a change of orientation. The left object is standing up, and the right object is lying down.
+
+(3) Size of objects: The transformation involves a change of size. The left object is smaller, and the right object is larger.
+
+(4) No change between pictures: The transformation does not involve any change between the pictures. The left and right objects are the same.
+
+(5) Doesn't apply: The transformation does not involve any of the rules listed.
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Green, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+
+--- [Debug] Processing Image: ColourBlue_11_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Size of objects, (3) Number of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The transformation involves a change of color. The object on the left is red, and the object on the right is blue.
+
+(2) Size of objects: The transformation involves a change of size. The object on the left is smaller, and the object on the right is larger.
+
+(3) Number of objects: The transformation involves a change of number. The object on the left has one object, and the object on the right has three objects.
+
+(4) No change between pictures: The transformation does not involve any change between the pictures. The object on the left and the object on the right are the same.
+
+(5) Doesn't apply
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Green, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+
+--- [Debug] Processing Image: ColourBlue_11_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Size of objects, (3) Number of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The transformation involves a change of color. The object on the left is red, and the object on the right is blue.
+
+(2) Size of objects: The transformation involves a change of size. The object on the left is smaller, and the object on the right is larger.
+
+(3) Number of objects: The transformation involves a change of number. The object on the left has one object, and the object on the right has three objects.
+
+(4) No change between pictures: The transformation does not involve any change between the pictures. The object on the left and the object on the right are the same.
+
+(5) Doesn't apply
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Green, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_12_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Size of objects, (2) Orientation of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Size of objects: The left and right pictures show the same object, but the size of the object is different. The object on the left is smaller than the object on the right.
+
+(2) Orientation of objects: The left and right pictures show the same object, but the orientation of the object is different. The object on the left is oriented horizontally, while the object on the right is oriented vertically.
+
+(3) Color of objects: The left and right pictures show the same object, but the color of the object is different. The object on the left is green, while the object on the right is blue.
+
+(4) No change between pictures:
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Red, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_12_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Size of objects, (2) Orientation of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Size of objects: The left and right pictures show the same object, but the size of the object is different. The object on the left is smaller than the object on the right.
+
+(2) Orientation of objects: The left and right pictures show the same object, but the orientation of the object is different. The object on the left is oriented horizontally, while the object on the right is oriented vertically.
+
+(3) Color of objects: The left and right pictures show the same object, but the color of the object is different. The object on the left is green, while the object on the right is blue.
+
+(4) No change between pictures:
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_12_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Orientation of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Number of objects: The transformation involves a change of the number of objects. The left picture has one object, and the right picture has one object. The transformation is a change of the number of objects from one to one.
+
+(2) Orientation of objects: The transformation involves a change of the orientation of objects. The left picture has the object facing upwards, and the right picture has the object facing downwards. The transformation is a change of the orientation of objects from upwards to downwards.
+
+(3) Color of objects: The transformation involves a change of the color of objects. The left picture has a green object, and the right picture has a blue object. The transformation is a
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+
+--- [Debug] Processing Image: ColourBlue_13_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Color of objects, (3) Size of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Orientation of objects: The train on the left is facing left, while the train on the right is facing right. This transformation involves a change in orientation.
+
+(2) Color of objects: The train on the left is green, while the train on the right is purple. This transformation involves a change in color.
+
+(3) Size of objects: The train on the left is smaller than the train on the right. This transformation involves a change in size.
+
+(4) No change between pictures: The train on the left and the train on the right are the same object. This transformation does not involve any change.
+
+(5) Doesn't apply: The transformation
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_13_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Color of objects, (3) Orientation of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Number of objects: The left picture has one train, and the right picture also has one train. The transformation does not involve a change in the number of objects.
+
+(2) Color of objects: The left picture has a green train, and the right picture has a purple train. The transformation involves a change in the color of the objects.
+
+(3) Orientation of objects: The left picture has the train facing left, and the right picture has the train facing right. The transformation involves a change in the orientation of the objects.
+
+(4) No change between pictures: The left picture has a green train, and the right picture has a purple train. The transformation involves a
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_13_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Size of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Orientation of objects: The train on the left is facing left, while the train on the right is facing right. This transformation involves a change in orientation.
+
+(2) Size of objects: The train on the left is smaller than the train on the right. This transformation involves a change in size.
+
+(3) Color of objects: The train on the left is green, while the train on the right is purple. This transformation involves a change in color.
+
+(4) No change between pictures: The train on the left and the train on the right are the same object. This transformation does not involve any change.
+
+(5) Doesn't apply: The transformation
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_14_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Orientation of objects, (3) Number of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The left-to-right transformation involves a change of color. The object on the left is blue, and the object on the right is purple. This transformation is a color change, which is described by rule (1).
+
+(2) Orientation of objects: The left-to-right transformation does not involve a change of orientation. The object is the same in both pictures, which is described by rule (4).
+
+(3) Number of objects: The left-to-right transformation does not involve a change of the number of objects. The object is the same in both pictures, which is described by rule (4).
+
+(5) Doesn't
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Red, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+
+--- [Debug] Processing Image: ColourBlue_14_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Size of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Number of objects: The transformation involves a change in the number of objects. In the left picture, there is one object, and in the right picture, there are two objects. The transformation involves adding an object to the scene.
+
+(2) Size of objects: The transformation involves a change in the size of objects. In the left picture, the object is small, and in the right picture, the object is large. The transformation involves enlarging the object.
+
+(3) Color of objects: The transformation involves a change in the color of objects. In the left picture, the object is blue, and in the right picture, the object is purple. The transformation involves changing the color of
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_14_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Size of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Number of objects: The transformation involves a change in the number of objects. In the left picture, there is one object, and in the right picture, there are two objects. The transformation involves adding an object to the scene.
+
+(2) Size of objects: The transformation involves a change in the size of objects. In the left picture, the object is small, and in the right picture, the object is large. The transformation involves enlarging the object.
+
+(3) Color of objects: The transformation involves a change in the color of objects. In the left picture, the object is blue, and in the right picture, the object is purple. The transformation involves changing the color of
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Red, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_15_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Orientation of objects, (2) Size of objects, (3) Color of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Orientation of objects: The transformation involves a change of orientation of the object. The object on the left is oriented differently from the object on the right.
+
+(2) Size of objects: The transformation involves a change of size of the object. The object on the left is larger than the object on the right.
+
+(3) Color of objects: The transformation involves a change of color of the object. The object on the left is green, while the object on the right is blue.
+
+(4) No change between pictures: The transformation does not involve any change between the pictures. The object on the left and the object on the right are the same.
+
+(5) Does
+                   Ground Truth: (3)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_15_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Size of objects, (2) Color of objects, (3) Orientation of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(2) Color of objects: The left picture has a green object, and the right picture has a blue object. The transformation involves a change of color.
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Red, (2) Objects turn Blue, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (2)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+
+--- [Debug] Processing Image: ColourBlue_15_2 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Color of objects, (3) Size of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+Answer: (2) Color of objects
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Red, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (A)
+
+--- [Debug] Processing Image: ColourBlue_16_0 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Color of objects, (2) Size of objects, (3) Orientation of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Color of objects: The left picture has a red bowl, and the right picture has a blue bowl. The transformation involves a change of color.
+
+(2) Size of objects: The left picture has a small bowl, and the right picture has a large bowl. The transformation involves a change of size.
+
+(3) Orientation of objects: The left picture has the bowl upside down, and the right picture has the bowl right side up. The transformation involves a change of orientation.
+
+(4) No change between pictures: The left picture has a red bowl, and the right picture has a blue bowl. There is no change between the pictures.
+                   Ground Truth: (1)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Green, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (C)
+
+--- [Debug] Processing Image: ColourBlue_16_1 ---
+  [Cross Domain]   Model Answer: Observe the left-to-right transformation of an object. The object picture on the left transforms to the object picture on the right. Denote this transformation as training transformation. The transformation involves a change of either the size, orientation, number, or color of an object. Which one of the following rules (1) Number of objects, (2) Color of objects, (3) Orientation of objects, (4) No change between pictures, (5) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice. 
+
+(1) Number of objects: The left picture has one object, and the right picture also has one object. The transformation does not involve a change in the number of objects.
+
+(2) Color of objects: The left picture has a red object, and the right picture has a blue object. The transformation involves a change in the color of the object.
+
+(3) Orientation of objects: The left picture has an object facing upwards, and the right picture has the same object facing downwards. The transformation involves a change in the orientation of the object.
+
+(4) No change between pictures: The left picture has a red object, and the right picture has a blue object. The transformation involves
+                   Ground Truth: (2)
+  [Within Domain]  Model Answer: Which one of the following rules (1) Objects turn Blue, (2) Objects turn Green, (3) No change between pictures, (4) Doesn't apply best describes the left-to-right transformation where the picture on the left transforms to the picture on the right? In your answer start with the correct rule number surrounded by parentheses, then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (1)
+  [Extrapolation]  Model Answer: Now you are given three new pictures. Each new picture contains a left-to-right transformation of a new object (marked by either (A), (B) or (C)). Which one of these three left-to-right transformations follows the original object transformation? In your answer start with the correct transformation letter first (A) or (B) or (C). Answer with (D) if none of options apply. then provide a step-by-step reasoning for your choice.
+                   Ground Truth: (B)
+💾 Saving checkpoint to ./output/multi_kiva/all_results.csv...
+
+✅ Evaluation complete. Results saved to ./output/multi_kiva/all_results.csv
+
+📊 Starting Analysis ---
+Analyzing results from: ./output/multi_kiva/
+
+--- Subcategory Results ---
+
+--- Verbal Classification -------------------------------------
+ColourBlue: Mean accuracy = 26.47%, Standard deviation = 24.96%
+
+--- Verbal Specification -------------------------------------
+ColourBlue: Mean accuracy = 39.22%, Standard deviation = 30.75%
+
+--- Visual Extrapolation -------------------------------------
+ColourBlue: Mean accuracy = 25.49%, Standard deviation = 26.88%
+
+--- Plotting Results ---
+Attempting plot fix (1 arg)...
+📈 Plots saved in ./output/multi_kiva/
+
+✅ Script Finished Successfully.
+==============================
+Job finished at Friday 21 November 2025 01:53:48 PM IST
+==============================
